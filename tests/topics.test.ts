@@ -118,10 +118,10 @@ test("a company topic takes the articles about it, not the ones that only mentio
     const res = await app.inject({ method: "GET", url: `/api/site/items/${id}` });
     return (JSON.parse(res.body) as { topics: Array<{ slug: string }> }).topics.map((t) => t.slug);
   };
-  assert.deepEqual(await topicsOf(about), ["us-dod", "missile-provocation"]);
-  assert.deepEqual(await topicsOf(subpoena), ["dprk", "missile-provocation"]);
-  assert.deepEqual(await topicsOf(pact), ["missile-provocation"]);
-  assert.deepEqual(await topicsOf(agent), ["lazarus-apt", "missile-provocation"]);
+  assert.deepEqual(await topicsOf(about), ["us-dod", "nk-missile-navy", "missile-provocation"]);
+  assert.deepEqual(await topicsOf(subpoena), ["dprk", "nk-missile-navy", "missile-provocation"]);
+  assert.deepEqual(await topicsOf(pact), ["nk-missile-navy", "missile-provocation"]);
+  assert.deepEqual(await topicsOf(agent), ["nk-missile-navy", "lazarus-apt", "missile-provocation"]);
 });
 
 test("renaming a company topic keeps its old full name usable for search", async () => {
@@ -136,7 +136,11 @@ test("renaming a company topic keeps its old full name usable for search", async
 test("a story page names the topics of its reports", async () => {
   const launch = await story(`라자루스 사이버 작전 ${T}`);
   await report({ source: OFFICIAL, at: hoursAgo(26), title: `라자루스 사이버 작전 ${T}`, tags: ["라자루스"], fact: await fact(launch.id, "작전 포착") });
-  assert.deepEqual(await topicsOfStory(launch.id), [{ slug: "lazarus-apt", name: "대북 사이버 공작 (라자루스)" }, { slug: "missile-provocation", name: "미사일·무력 도발" }]);
+  assert.deepEqual(await topicsOfStory(launch.id), [
+    { slug: "nk-missile-navy", name: "북한 미사일 · 신무기 · 해군전력" },
+    { slug: "lazarus-apt", name: "대북 사이버 공작 (라자루스·김수키)" },
+    { slug: "missile-provocation", name: "미사일 · 무력 도발" },
+  ]);
 });
 
 test("withdrawn articles stay out of lists and counts", async () => {
@@ -152,11 +156,11 @@ test("withdrawn articles stay out of lists and counts", async () => {
 });
 
 test("every topic has a page; unknown topics and pages past the end have none", async () => {
-  const empty = await page("iran-irgc");
+  const empty = await page("nk-china-border");
   assert.equal(empty.topic.indexable, false, "a topic without content is not indexed");
   assert.deepEqual(empty.items, []);
   assert.equal(await loadTopicPage("not-a-topic", 1, new Date()), null);
-  assert.equal(await loadTopicPage("iran-irgc", 2, new Date()), null);
+  assert.equal(await loadTopicPage("nk-china-border", 2, new Date()), null);
   const index = await app.inject({ method: "GET", url: "/api/site/topics" });
   const body = JSON.parse(index.body) as { groups: Array<{ key: string }>; topics: Array<{ slug: string }> };
   assert.deepEqual(body.groups.map((g) => g.key), ["company", "field", "genre"]);

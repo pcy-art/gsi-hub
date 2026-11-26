@@ -107,6 +107,7 @@ export interface AdminSourceRow {
   selection_class: string | null;
   participation_mode: string;
   uses: string[];
+  tags: string[];
   enabled: boolean;
   health: string;
   fail_count: number;
@@ -116,6 +117,7 @@ export interface AdminSourceRow {
   last_error: string | null;
   first_party: boolean;
   next_fetch_at: Timestamp | null;
+  updated_at: Timestamp;
   items_7d: number;
   selected_30d: number;
 }
@@ -123,7 +125,7 @@ export interface AdminSourceRow {
 export interface AdminSources {
   page: number;
   rows: AdminSourceRow[];
-  totals: { total: number; enabled: number; failing: number; degraded: number };
+  totals: { total: number; enabled: number; paused: number; failing: number; degraded: number };
   /** The uses the installed modules declare, by name: what the admin calls each. */
   useLabels: Record<string, string>;
 }

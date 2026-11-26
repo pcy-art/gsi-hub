@@ -7,12 +7,12 @@
 export const SELECTION = {
   /**
    * 정보원 등급(Tier)별 선별 기준 점수(평균 점수). 관리자 '정보원 관리' 메뉴에서 설정:
-   *   T1: 공식 1차 당국 (국방부, 합참, 백악관, DoD, 방위성, NATO 등)
-   *   T1_5: 전문 싱크탱크 및 준공식 기관 (CSIS, 38North, RUSI, ISW 등)
-   *   T2: 글로벌 외신 및 일반 언론 (Reuters, AP, 연합뉴스 등)
+   *   T1: 공식 1차 당국 (국방부, 합참, 통일부, 미 국방부/국무부/OFAC/DoJ, 방위성, UN 등)
+   *   T1_5: 전문 싱크탱크·위성판독·CTI (38North, Beyond Parallel, ACW, RUSI, Mandiant 등)
+   *   T2: 글로벌 외신 및 일반 언론 (연합뉴스, 데일리NK, NK News, SPN, VOA, RFA 등)
    * EXCLUDE_MP 및 미분류 등급은 선별 채점에 참여하지 않고 '전체 동향'으로만 인입됩니다.
    */
-  thresholds: { T1: 60, T1_5: 65, T2: 76 } as Record<string, number>,
+  thresholds: { T1: 58, T1_5: 65, T2: 74 } as Record<string, number>,
   /**
    * 정보원 카테고리별 기준 하한선:
    *   ecosystem (방산·사이버 인프라): 핵심 기술, 위성, 통신망, 방산 연구소, 사이버 보안 위협 분석
@@ -28,7 +28,11 @@ export const SELECTION = {
    */
   understandFloor: 50,
   /**
-   * '전체 동향' 피드 표시 하한선: 평균 점수가 40점 이상인 문건만 표시하여 저품질 복제/도배 기사를 필터링합니다.
+   * '전체 동향' 피드 표시 하한선: 평균 점수가 45점 이상인 문건만 표시하여 단순 행사/동정/저품질 기사를 필터링합니다.
    */
-  browseFloor: 40,
+  browseFloor: 45,
+  /**
+   * '실시간 핫이슈(/hot)' 표시 하한선: 사건 내 최고 점수가 55점 미만이면서 선별 보도도 없는 저품질 군집(단순 워크숍, 동정 등)을 제외합니다.
+   */
+  hotFloor: 55,
 } as const;

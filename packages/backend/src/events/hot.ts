@@ -1,6 +1,7 @@
 // Hot ranking: attention over the last 48 hours from independent participants.
 // Each participant counts once per window (repeat collection does not add heat), decays with a
 // 24-hour half-life, and the source time (not collection time) places evidence in the window.
+import { SELECTION } from "@aihot/industry/selection";
 import { COMMUNITY_FEEDS } from "@aihot/site";
 import { sql, type Db } from "../db.ts";
 import { pickRepresentative, REPRESENTATIVE_COLUMNS, type RepresentativeIdentity } from "../publication/representative.ts";
@@ -197,6 +198,9 @@ export async function computeHotRanking(at = new Date()): Promise<{ id: number; 
       WHERE f.story_id = ${r.story_id} AND ${evidenceCondition()} AND ${listedCondition(at)}
       ORDER BY p.article_id, (fa.role = 'primary') DESC, f.id`;
     if (reports.length === 0) continue;
+    const scored = reports.filter((report) => report.score !== null);
+    const maxScore = scored.length ? Math.max(...scored.map((report) => Number(report.score))) : null;
+    if (maxScore !== null && maxScore < SELECTION.hotFloor && !reports.some((report) => report.selected)) continue;
     // The event is shown under its own title, linked to the fact most sources report: the launch,
     // not the leak or teaser that came first. Between equally reported facts the earlier one stands,
     // so a single high-scoring follow-up cannot take the link.

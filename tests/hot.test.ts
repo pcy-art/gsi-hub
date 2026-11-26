@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { after, test } from "node:test";
 import { closeDb, sql } from "@aihot/backend/db";
-import { heatRows, snapshotHeat } from "@aihot/backend/events/hot";
+import { computeHotRanking, heatRows, snapshotHeat, storedHotRanking } from "@aihot/backend/events/hot";
 
 const T = `hot-${tag()}`;
 const AT = new Date("2099-03-01T12:00:00Z");
@@ -155,4 +155,40 @@ test("an hour taken again updates the cohort after a source changes role", async
   const rows = await sql`SELECT participants, cohort FROM story_heat_hourly WHERE story_id = ${s}`;
   assert.ok(rows.length > 0);
   assert.ok(rows.every(r => r.participants === 1 && r.cohort === 0));
+});
+
+test("computeHotRanking excludes low-score non-selected stories below hotFloor", async () => {
+  const now = new Date();
+  const lowStory = await story();
+  const highStory = await story();
+  const s1 = await source("hot-floor-1");
+  const s2 = await source("hot-floor-2");
+
+  const addScored = async (st: number, src: string, score: number, selected: boolean) => {
+    n += 1;
+    const id = `${T}-hf-${n}`;
+    const at = new Date(now.getTime() - 1800_000);
+    await sql`INSERT INTO articles (id, source_id, identity_key, url, title, discovered_at, timeline_at)
+              VALUES (${id}, ${src}, ${id}, ${`https://example.org/${id}`}, ${id}, ${at}, ${at})`;
+    const [an] = await sql`INSERT INTO analyses (article_id, input_revision, origin, score, selected, output)
+                           VALUES (${id}, 1, 'rule', ${score}, ${selected}, ${sql.json({ scope: "single" })}) RETURNING id`;
+    await sql`INSERT INTO publications (article_id, analysis_id, revision, visibility, eligible, selected, title, source_id, channel, first_party, url, discovered_at, timeline_at, visible_after, body_mode, sort_at, score)
+              VALUES (${id}, ${an!.id}, 1, 'public', true, ${selected}, ${id}, ${src}, 'news', false, ${`https://example.org/${id}`}, ${at}, ${at}, ${at}, 'summary', ${at}, ${score})`;
+    const [f] = await sql`INSERT INTO facts (public_id, story_id, title) VALUES (${id}, ${st}, ${id}) RETURNING id`;
+    await sql`INSERT INTO fact_articles (fact_id, article_id, role) VALUES (${f!.id}, ${id}, 'report')`;
+    await sql`INSERT INTO story_signals (story_id, article_id, participant_key, source_id, kind, observed_at)
+              VALUES (${st}, ${id}, ${`source:${src}`}, ${src}, 'editorial', ${at})`;
+  };
+
+  await addScored(lowStory, s1, 25, false);
+  await addScored(lowStory, s2, 32, false);
+  await addScored(highStory, s1, 68, false);
+  await addScored(highStory, s2, 70, false);
+
+  await computeHotRanking(now);
+  const stored = await storedHotRanking();
+  assert.ok(stored);
+  const storyIds = stored.entries.map((e) => e.storyId);
+  assert.ok(!storyIds.includes(lowStory), "low-score story below hotFloor must be excluded");
+  assert.ok(storyIds.includes(highStory), "story at or above hotFloor must be included");
 });

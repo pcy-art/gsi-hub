@@ -30,6 +30,8 @@ export interface SourceListFilters {
   health?: string;
   enabled?: "true" | "false";
   mode?: string;
+  tier?: string;
+  tag?: string;
   /** A use of sources a module declares (sources/uses.ts). */
   use?: string;
   page?: number;
@@ -40,8 +42,8 @@ export async function listSources(f: SourceListFilters): Promise<BeforeJson<Admi
   const q = f.q?.trim() ? `%${f.q.trim()}%` : null;
   const [rows, [totals]] = await Promise.all([
     sql<BeforeJson<AdminSourceRow>[]>`
-    SELECT s.id, s.name, s.kind, s.tier, s.selection_class, s.participation_mode, s.uses, s.enabled, s.health, s.fail_count, s.interval_minutes,
-           s.last_ok_at, s.last_fetch_at, s.last_error, (s.tier = 'T1') AS first_party, s.next_fetch_at,
+    SELECT s.id, s.name, s.kind, s.tier, s.selection_class, s.participation_mode, s.uses, s.tags, s.enabled, s.health, s.fail_count, s.interval_minutes,
+           s.last_ok_at, s.last_fetch_at, s.last_error, (s.tier = 'T1') AS first_party, s.next_fetch_at, s.updated_at,
            (SELECT count(*)::int FROM articles a WHERE a.source_id = s.id AND a.discovered_at > now() - interval '7 days') AS items_7d,
            (SELECT count(*)::int FROM publications p WHERE p.source_id = s.id AND p.selected AND p.discovered_at > now() - interval '30 days') AS selected_30d
     FROM (
@@ -50,14 +52,17 @@ export async function listSources(f: SourceListFilters): Promise<BeforeJson<Admi
         AND (${f.kind ?? null}::text IS NULL OR kind = ${f.kind ?? null})
         AND (${f.health ?? null}::text IS NULL OR health = ${f.health ?? null})
         AND (${f.mode ?? null}::text IS NULL OR participation_mode = ${f.mode ?? null})
+        AND (${f.tier ?? null}::text IS NULL OR tier = ${f.tier ?? null})
+        AND (${f.tag ?? null}::text IS NULL OR ${f.tag ?? null} = ANY(tags))
         AND (${f.use ?? null}::text IS NULL OR ${f.use ?? null} = ANY(uses))
         AND (${f.enabled ?? null}::text IS NULL OR enabled = (${f.enabled ?? null} = 'true'))
       ORDER BY enabled DESC, CASE health WHEN 'failing' THEN 0 WHEN 'degraded' THEN 1 ELSE 2 END, name, id
       LIMIT 100 OFFSET ${(page - 1) * 100}
     ) s
     ORDER BY s.enabled DESC, CASE s.health WHEN 'failing' THEN 0 WHEN 'degraded' THEN 1 ELSE 2 END, s.name, s.id`,
-    sql<{ total: number; enabled: number; failing: number; degraded: number }[]>`
+    sql<{ total: number; enabled: number; paused: number; failing: number; degraded: number }[]>`
     SELECT count(*)::int AS total, count(*) FILTER (WHERE enabled)::int AS enabled,
+           count(*) FILTER (WHERE NOT enabled)::int AS paused,
            count(*) FILTER (WHERE health = 'failing')::int AS failing, count(*) FILTER (WHERE health = 'degraded')::int AS degraded
     FROM sources`,
   ]);
@@ -311,4 +316,38 @@ export async function fetchNow(id: string, actor: string) {
       : await enqueue(QUEUES.fetchSource, { sourceId: id, force: true }, { singletonKey: `manual:${id}` });
   await audit(actor, "source.fetch", `source:${id}`, null, null, { jobId });
   return { jobId };
+}
+
+const BatchEnabledSchema = z.object({
+  ids: z.array(z.string().min(1).max(120)).min(1).max(200),
+  enabled: z.boolean(),
+  reason: z.string().max(300).optional(),
+}).strict();
+
+/** Bulk-enables or pauses selected sources in one transaction, recording an audit entry. */
+export async function batchSetSourcesEnabled(input: unknown, actor: string): Promise<{ updated: number; total: number }> {
+  const { ids, enabled, reason } = BatchEnabledSchema.parse(input);
+  const uniqueIds = [...new Set(ids)];
+  return sql.begin(async (tx) => {
+    const rows = await tx<{ id: string; kind: string; enabled: boolean; health: string }[]>`
+      SELECT id, kind, enabled, health FROM sources WHERE id = ANY(${uniqueIds}::text[]) ORDER BY id FOR UPDATE`;
+    const toChange = rows.filter((r) => r.enabled !== enabled);
+    if (!toChange.length) return { updated: 0, total: rows.length };
+    if (enabled) {
+      for (const r of toChange) {
+        for (const h of kindHooks(String(r.kind))) await h.resumed?.(r.id, tx);
+      }
+    }
+    const changeIds = toChange.map((r) => r.id);
+    await tx`
+      UPDATE sources SET
+        enabled = ${enabled},
+        health = CASE WHEN ${enabled} AND health = 'paused' THEN 'unknown' WHEN NOT ${enabled} THEN 'paused' ELSE health END,
+        next_fetch_at = CASE WHEN ${enabled} THEN now() ELSE next_fetch_at END,
+        updated_at = now()
+      WHERE id = ANY(${changeIds}::text[])`;
+    await audit(actor, "source.batch_toggle", `sources:${changeIds.length}`, reason ?? null,
+      { ids: changeIds, enabled: !enabled }, { ids: changeIds, enabled }, { db: tx });
+    return { updated: changeIds.length, total: rows.length };
+  });
 }

@@ -1,24 +1,23 @@
 {
-  "$comment": "글로벌 안보 인텔리전스 허브 기본 수집 정보원(북한 전담 10개 + 러·일·중·미/UN/사이버 키워드 필터 14개 = 총 24개 OSINT 피드): 최초 기동 시 자동 등록되며(scripts/seed.ts), 이미 등록된 정보원은 덮어쓰지 않습니다. 이후 관리자 페이지(/admin/sources)에서 추가·수정·일시정지할 수 있습니다.",
+  "$comment": "글로벌 안보 인텔리전스 허브 — 북한 최우선·타국가 연계 OSINT 수집원 풀 (1단계 핵심 활성 + 2/3단계 확장 대기). scripts/sync-sources.ts로 DB와 동기화하며, 관리자 페이지(/admin/sources)에서 단계별·개별·일괄 활성/비활성 제어가 가능합니다.",
   "sources": [
     {
       "id": "rss-yonhap-nk",
       "name": "연합뉴스 · 북한",
       "kind": "rss",
+      "enabled": true,
       "config": {
         "feedUrl": "https://www.yna.co.kr/rss/northkorea.xml",
-        "_aihot": {
-          "initialBackfillLimit": 10
-        }
+        "ingestNoiseFilter": {
+          "dropMarkersTitleOnly": ["신진연구자 워크숍", "특별전시", "기념관 개관", "유해 봉환", "마음치유", "임명식 개최", "채용 공고", "세미나 참가", "포토뉴스", "오늘의 날씨", "부고", "인사발령"]
+        },
+        "_aihot": { "initialBackfillLimit": 10 }
       },
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 30,
-      "tags": [
-        "통신사",
-        "대북동향"
-      ],
+      "tags": ["단계:1-핵심", "통신사", "대북동향"],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
@@ -26,20 +25,19 @@
       "id": "rss-spnews",
       "name": "SPN 서울평양뉴스 (노동신문·KCNA/대북전문)",
       "kind": "rss",
+      "enabled": true,
       "config": {
         "feedUrl": "https://www.spnews.co.kr/rss/allArticle.xml",
-        "_aihot": {
-          "initialBackfillLimit": 10
-        }
+        "ingestNoiseFilter": {
+          "dropMarkersTitleOnly": ["신진연구자 워크숍", "특별전시", "기념관 개관", "유해 봉환", "마음치유", "임명식 개최", "채용 공고", "세미나 참가", "포토뉴스", "오늘의 날씨", "부고", "인사발령"]
+        },
+        "_aihot": { "initialBackfillLimit": 10 }
       },
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 30,
-      "tags": [
-        "대북전문",
-        "북한관영분석"
-      ],
+      "tags": ["단계:1-핵심", "대북전문", "북한관영분석"],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
@@ -47,20 +45,16 @@
       "id": "rss-dailynk",
       "name": "데일리NK (Daily NK · 북중접경/북한내부 전문)",
       "kind": "rss",
+      "enabled": true,
       "config": {
         "feedUrl": "https://www.dailynk.com/feed/",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
+        "_aihot": { "initialBackfillLimit": 8 }
       },
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 45,
-      "tags": [
-        "대북전문",
-        "북중접경"
-      ],
+      "tags": ["단계:1-핵심", "대북전문", "북중접경"],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
@@ -68,20 +62,16 @@
       "id": "rss-dailynk-en",
       "name": "Daily NK English (북한 내부·대북제재 영문)",
       "kind": "rss",
+      "enabled": true,
       "config": {
         "feedUrl": "https://www.dailynk.com/english/feed/",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
+        "_aihot": { "initialBackfillLimit": 8 }
       },
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 60,
-      "tags": [
-        "대북전문",
-        "대북제재"
-      ],
+      "tags": ["단계:1-핵심", "대북전문", "대북제재"],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
@@ -89,41 +79,41 @@
       "id": "rss-nknews",
       "name": "NK News (북한 전문 미디어)",
       "kind": "rss",
+      "enabled": true,
       "config": {
         "feedUrl": "https://www.nknews.org/feed/",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
+        "_aihot": { "initialBackfillLimit": 8 }
       },
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 45,
-      "tags": [
-        "전문매체",
-        "대북동향"
-      ],
+      "tags": ["단계:1-핵심", "전문매체", "대북동향"],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
     {
       "id": "rss-voa-korea",
-      "name": "VOA 한국어 (미국의소리 · 대북/워싱턴 안보)",
+      "name": "VOA 한국어 (미국의소리 · 대북/워싱턴 안보 선별)",
       "kind": "rss",
+      "enabled": true,
       "config": {
         "feedUrl": "https://www.voakorea.com/api/",
-        "_aihot": {
-          "initialBackfillLimit": 10
-        }
+        "ingestNoiseFilter": {
+          "requireMarkers": [
+            "북한", "김정은", "김여정", "평양", "한반도", "남북", "한미", "한미일",
+            "대북", "북핵", "북미", "북중", "러북", "북러", "라자루스", "김수키",
+            "안다리엘", "미사일", "영변", "풍계리", "제재", "유엔", "국방부", "합참",
+            "주한미군", "노동신문", "조선중앙통신", "탈북", "납북", "해외 노동자"
+          ]
+        },
+        "_aihot": { "initialBackfillLimit": 10 }
       },
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 30,
-      "tags": [
-        "대북전문",
-        "워싱턴외교"
-      ],
+      "tags": ["단계:1-핵심", "대북전문", "워싱턴외교"],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
@@ -131,20 +121,16 @@
       "id": "rss-rfa-korea",
       "name": "RFA 자유아시아방송 한국어 (대북·북중접경)",
       "kind": "rss",
+      "enabled": true,
       "config": {
         "feedUrl": "https://www.rfa.org/korean/RSS",
-        "_aihot": {
-          "initialBackfillLimit": 10
-        }
+        "_aihot": { "initialBackfillLimit": 10 }
       },
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 30,
-      "tags": [
-        "대북전문",
-        "북한내부"
-      ],
+      "tags": ["단계:1-핵심", "대북전문", "북한내부"],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
@@ -152,20 +138,60 @@
       "id": "rss-tongilnews",
       "name": "통일뉴스 (대북·남북관계 전문)",
       "kind": "rss",
+      "enabled": true,
       "config": {
         "feedUrl": "https://www.tongilnews.com/rss/allArticle.xml",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
+        "ingestNoiseFilter": {
+          "dropMarkersTitleOnly": ["신진연구자 워크숍", "특별전시", "기념관 개관", "유해 봉환", "마음치유", "임명식 개최", "채용 공고", "세미나 참가", "포토뉴스", "오늘의 날씨", "부고", "인사발령"]
+        },
+        "_aihot": { "initialBackfillLimit": 8 }
       },
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 60,
-      "tags": [
-        "대북전문",
-        "남북관계"
-      ],
+      "tags": ["단계:1-핵심", "대북전문", "남북관계"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-sandtimes",
+      "name": "샌드타임즈 (SAND Times · 북한 내부/인권/안보 전문)",
+      "kind": "rss",
+      "enabled": true,
+      "config": {
+        "feedUrl": "https://www.sandtimes.co.kr/rss/allArticle.xml",
+        "ingestNoiseFilter": {
+          "dropMarkersTitleOnly": ["신진연구자 워크숍", "특별전시", "기념관 개관", "유해 봉환", "마음치유", "임명식 개최", "채용 공고", "세미나 참가", "포토뉴스", "오늘의 날씨", "부고", "인사발령"]
+        },
+        "_aihot": { "initialBackfillLimit": 8 }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 45,
+      "tags": ["단계:1-핵심", "대북전문", "북한내부"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-yna-politics-sec",
+      "name": "연합뉴스 · 정치/국방/외교 (대북·합참·안보 선별)",
+      "kind": "rss",
+      "enabled": true,
+      "config": {
+        "feedUrl": "https://www.yna.co.kr/rss/politics.xml",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["북한", "김정은", "김여정", "합참", "국방부", "통일부", "외교부", "국정원", "주한미군", "미사일", "핵", "NLL", "DMZ", "KADIZ", "한미", "한미일", "러북", "북중", "방위사업청", "대북", "제재"],
+          "dropMarkersTitleOnly": ["국회", "본회의", "법사위", "여야", "대표", "최고위원", "의총", "공천", "탄핵", "특검", "인사청문", "대선", "총선", "지선", "[게시판]", "심포지엄", "세미나", "간담회", "임관식", "소회"]
+        },
+        "_aihot": { "initialBackfillLimit": 10 }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 30,
+      "tags": ["단계:1-핵심", "통신사", "국방/외교"],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
@@ -173,20 +199,16 @@
       "id": "rss-38north",
       "name": "38 North (스팀슨센터 대북·위성 분석)",
       "kind": "rss",
+      "enabled": true,
       "config": {
         "feedUrl": "https://www.38north.org/feed/",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
+        "_aihot": { "initialBackfillLimit": 8 }
       },
-      "tier": "T2",
+      "tier": "T1_5",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 90,
-      "tags": [
-        "싱크탱크",
-        "대북분석"
-      ],
+      "tags": ["단계:1-핵심", "싱크탱크", "위성판독"],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
@@ -194,20 +216,76 @@
       "id": "rss-csis-beyond-parallel",
       "name": "CSIS · Beyond Parallel (분단 너머 · 위성판독)",
       "kind": "rss",
+      "enabled": true,
       "config": {
         "feedUrl": "https://beyondparallel.csis.org/feed/",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
+        "_aihot": { "initialBackfillLimit": 8 }
       },
-      "tier": "T2",
+      "tier": "T1_5",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 90,
-      "tags": [
-        "싱크탱크",
-        "위성판독"
-      ],
+      "tags": ["단계:1-핵심", "싱크탱크", "위성판독"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-armscontrolwonk",
+      "name": "Arms Control Wonk (북핵·미사일 제원 전문)",
+      "kind": "rss",
+      "enabled": true,
+      "config": {
+        "feedUrl": "https://www.armscontrolwonk.com/feed/",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["korea", "dprk", "pyongyang", "yongbyon", "punggye", "icbm", "hwasong", "missile", "nuclear", "russia"]
+        },
+        "_aihot": { "initialBackfillLimit": 6 }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": ["단계:1-핵심", "싱크탱크", "WMD/미사일"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-csis-missilethreat",
+      "name": "CSIS Missile Threat (미사일 위협 분석)",
+      "kind": "rss",
+      "enabled": true,
+      "config": {
+        "feedUrl": "https://missilethreat.csis.org/feed/",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["korea", "dprk", "pyongyang", "hwasong", "kn-", "icbm", "srbm", "slbm", "hypersonic", "russia", "china"]
+        },
+        "_aihot": { "initialBackfillLimit": 6 }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": ["단계:1-핵심", "싱크탱크", "미사일제원"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-keia-peninsula",
+      "name": "KEIA (한미경제연구소 · 한반도 안보/제재)",
+      "kind": "rss",
+      "enabled": true,
+      "config": {
+        "feedUrl": "https://keia.org/feed/",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["north korea", "dprk", "pyongyang", "korean peninsula", "alliance", "sanction", "nuclear", "extended deterrence", "trilateral"]
+        },
+        "_aihot": { "initialBackfillLimit": 6 }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": ["단계:1-핵심", "싱크탱크", "한반도안보"],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
@@ -215,67 +293,19 @@
       "id": "rss-tass-ru",
       "name": "타스 통신 (ТАСС · 러북/한반도 선별)",
       "kind": "rss",
+      "enabled": true,
       "config": {
         "feedUrl": "https://tass.ru/rss/v2.xml",
         "ingestNoiseFilter": {
-          "requireMarkers": [
-            "кндр",
-            "северной кореи",
-            "северная корея",
-            "северную корею",
-            "северокорей",
-            "корейск",
-            "пхеньян",
-            "ким чен",
-            "чо сон"
-          ]
+          "requireMarkers": ["кндр", "северной кореи", "северная корея", "северную корею", "северокорей", "корейск", "пхеньян", "ким чен", "чо сон"]
         },
-        "_aihot": {
-          "initialBackfillLimit": 15
-        }
+        "_aihot": { "initialBackfillLimit": 15 }
       },
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 45,
-      "tags": [
-        "러시아국영",
-        "러북협력"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
-    },
-    {
-      "id": "rss-ria-novosti",
-      "name": "리아 노보스티 (РИА Новости · 러북/한반도 선별)",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://ria.ru/export/rss2/archive/index.xml",
-        "ingestNoiseFilter": {
-          "requireMarkers": [
-            "кндр",
-            "северной кореи",
-            "северная корея",
-            "северную корею",
-            "северокорей",
-            "корейск",
-            "пхеньян",
-            "ким чен",
-            "чо сон"
-          ]
-        },
-        "_aihot": {
-          "initialBackfillLimit": 15
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 45,
-      "tags": [
-        "러시아국영",
-        "러국방부"
-      ],
+      "tags": ["단계:1-핵심", "러시아국영", "러북협력"],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
@@ -283,164 +313,39 @@
       "id": "rss-kommersant",
       "name": "코메르산트 (Коммерсантъ · 러북/한반도 선별)",
       "kind": "rss",
+      "enabled": true,
       "config": {
         "feedUrl": "https://www.kommersant.ru/RSS/news.xml",
         "ingestNoiseFilter": {
-          "requireMarkers": [
-            "кндр",
-            "северной кореи",
-            "северная корея",
-            "северную корею",
-            "северокорей",
-            "корейск",
-            "пхеньян",
-            "ким чен",
-            "чо сон"
-          ]
+          "requireMarkers": ["кндр", "северной кореи", "северная корея", "северную корею", "северокорей", "корейск", "пхеньян", "ким чен", "чо сон"]
         },
-        "_aihot": {
-          "initialBackfillLimit": 15
-        }
+        "_aihot": { "initialBackfillLimit": 15 }
       },
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 60,
-      "tags": [
-        "러시아언론",
-        "크렘린"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
-    },
-    {
-      "id": "rss-vedomosti-politics",
-      "name": "베도모스티 (Ведомости · 러북/한반도 선별)",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://www.vedomosti.ru/rss/rubric/politics",
-        "ingestNoiseFilter": {
-          "requireMarkers": [
-            "кндр",
-            "северной кореи",
-            "северная корея",
-            "северную корею",
-            "северокорей",
-            "корейск",
-            "пхеньян",
-            "ким чен",
-            "чо сон"
-          ]
-        },
-        "_aihot": {
-          "initialBackfillLimit": 15
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 60,
-      "tags": [
-        "러시아언론",
-        "방산외교"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
-    },
-    {
-      "id": "rss-moscow-times",
-      "name": "The Moscow Times (북한·러북 선별)",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://www.themoscowtimes.com/rss/news",
-        "ingestNoiseFilter": {
-          "requireMarkers": [
-            "north korea",
-            "dprk",
-            "pyongyang",
-            "kim jong",
-            "korean"
-          ]
-        },
-        "_aihot": {
-          "initialBackfillLimit": 10
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 60,
-      "tags": [
-        "러시아독립매체",
-        "북한군파병"
-      ],
+      "tags": ["단계:1-핵심", "러시아언론", "크렘린"],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
     {
       "id": "rss-nhk-world-ja",
-      "name": "NHK 뉴스 · 국제/안보 (북한·한반도 선별)",
+      "name": "NHK 뉴스 · 국제/안보 (북한·미사일 선별)",
       "kind": "rss",
+      "enabled": true,
       "config": {
-        "feedUrl": "https://www3.nhk.or.jp/rss/news/cat6.xml",
+        "feedUrl": "https://news.web.nhk/n-data/conf/na/rss/cat6.xml",
         "ingestNoiseFilter": {
-          "requireMarkers": [
-            "北朝鮮",
-            "朝鮮半島",
-            "平壌",
-            "金正恩",
-            "ミサイル",
-            "弾道",
-            "拉致",
-            "核実験",
-            "日朝",
-            "米朝",
-            "韓"
-          ]
+          "requireMarkers": ["北朝鮮", "朝鮮半島", "平壌", "金正恩", "弾道", "拉致", "核実験", "日朝", "米朝", "韓米", "韓日米", "朝鮮人民軍", "自衛隊"]
         },
-        "_aihot": {
-          "initialBackfillLimit": 15
-        }
+        "_aihot": { "initialBackfillLimit": 15 }
       },
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 30,
-      "tags": [
-        "일본공영",
-        "미사일경보"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
-    },
-    {
-      "id": "rss-japan-times",
-      "name": "The Japan Times (북한·한반도 선별)",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://www.japantimes.co.jp/feed/",
-        "ingestNoiseFilter": {
-          "requireMarkers": [
-            "north korea",
-            "dprk",
-            "pyongyang",
-            "kim jong",
-            "korean peninsula",
-            "abduct"
-          ]
-        },
-        "_aihot": {
-          "initialBackfillLimit": 10
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 60,
-      "tags": [
-        "일본언론",
-        "미일동맹"
-      ],
+      "tags": ["단계:1-핵심", "일본공영", "미사일경보"],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
@@ -448,31 +353,19 @@
       "id": "rss-chinanews-world",
       "name": "중국신문망 국제 (북중·한반도 선별)",
       "kind": "rss",
+      "enabled": true,
       "config": {
         "feedUrl": "https://www.chinanews.com.cn/rss/world.xml",
         "ingestNoiseFilter": {
-          "requireMarkers": [
-            "朝鲜",
-            "朝俄",
-            "中朝",
-            "平壤",
-            "金正恩",
-            "半岛",
-            "朝韩"
-          ]
+          "requireMarkers": ["朝鲜", "朝俄", "中朝", "平壤", "金正恩", "半岛", "朝韩"]
         },
-        "_aihot": {
-          "initialBackfillLimit": 15
-        }
+        "_aihot": { "initialBackfillLimit": 15 }
       },
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 60,
-      "tags": [
-        "중국통신사",
-        "한반도"
-      ],
+      "tags": ["단계:1-핵심", "중국통신사", "한반도"],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
@@ -480,29 +373,19 @@
       "id": "rss-scmp-asia",
       "name": "SCMP · Asia (북한·한반도 선별)",
       "kind": "rss",
+      "enabled": true,
       "config": {
         "feedUrl": "https://www.scmp.com/rss/3/feed",
         "ingestNoiseFilter": {
-          "requireMarkers": [
-            "north korea",
-            "dprk",
-            "pyongyang",
-            "kim jong",
-            "korean peninsula"
-          ]
+          "requireMarkers": ["north korea", "dprk", "pyongyang", "kim jong", "korean peninsula"]
         },
-        "_aihot": {
-          "initialBackfillLimit": 15
-        }
+        "_aihot": { "initialBackfillLimit": 15 }
       },
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 60,
-      "tags": [
-        "중화권외신",
-        "북중동향"
-      ],
+      "tags": ["단계:1-핵심", "중화권외신", "북중동향"],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
@@ -510,33 +393,19 @@
       "id": "rss-us-dod-news",
       "name": "미 국방부 (DoD) · Defense News (한반도·확장억제 선별)",
       "kind": "rss",
+      "enabled": true,
       "config": {
-        "feedUrl": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=10",
+        "feedUrl": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=50",
         "ingestNoiseFilter": {
-          "requireMarkers": [
-            "korea",
-            "dprk",
-            "pyongyang",
-            "kim jong",
-            "indo-pacific",
-            "icbm",
-            "lazarus",
-            "kimsuky",
-            "andariel"
-          ]
+          "requireMarkers": ["korea", "north korea", "dprk", "pyongyang", "kim jong", "korean peninsula", "usfk", "indo-pacific", "extended deterrence", "icbm", "nuclear", "missile", "sanction", "lazarus", "kimsuky", "andariel"]
         },
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
+        "_aihot": { "initialBackfillLimit": 10 }
       },
       "tier": "T1",
       "owner_entity_id": "us-dod",
       "participation_mode": "editorial",
       "interval_minutes": 60,
-      "tags": [
-        "공식",
-        "DoD"
-      ],
+      "tags": ["단계:1-핵심", "공식", "DoD"],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
@@ -544,33 +413,99 @@
       "id": "rss-us-dod-releases",
       "name": "미 국방부 (DoD) · 공식 성명 (한반도·확장억제 선별)",
       "kind": "rss",
+      "enabled": true,
       "config": {
-        "feedUrl": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=9&Site=945&max=10",
+        "feedUrl": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=9&Site=945&max=50",
         "ingestNoiseFilter": {
-          "requireMarkers": [
-            "korea",
-            "dprk",
-            "pyongyang",
-            "kim jong",
-            "indo-pacific",
-            "icbm",
-            "lazarus",
-            "kimsuky",
-            "andariel"
-          ]
+          "requireMarkers": ["korea", "north korea", "dprk", "pyongyang", "kim jong", "korean peninsula", "usfk", "indo-pacific", "extended deterrence", "icbm", "nuclear", "missile", "sanction", "lazarus", "kimsuky", "andariel"]
         },
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
+        "_aihot": { "initialBackfillLimit": 10 }
       },
       "tier": "T1",
       "owner_entity_id": "us-dod",
       "participation_mode": "editorial",
       "interval_minutes": 60,
-      "tags": [
-        "공식",
-        "DoD"
-      ],
+      "tags": ["단계:1-핵심", "공식", "DoD"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-us-indopacom",
+      "name": "미 인도태평양사령부 (INDOPACOM · 한반도/연합훈련 선별)",
+      "kind": "rss",
+      "enabled": true,
+      "config": {
+        "feedUrl": "https://www.pacom.mil/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=55&max=30",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["korea", "north korea", "dprk", "pyongyang", "korean peninsula", "usfk", "trilateral", "camp david", "extended deterrence", "freedom shield", "ulchi"]
+        },
+        "_aihot": { "initialBackfillLimit": 8 }
+      },
+      "tier": "T1",
+      "owner_entity_id": "us-dod",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": ["단계:1-핵심", "공식", "INDOPACOM"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-us-doj-press",
+      "name": "미 법무부 (DoJ) · 대북제재/해커/IT노동자 기소 선별",
+      "kind": "rss",
+      "enabled": true,
+      "config": {
+        "feedUrl": "https://www.justice.gov/news/rss?type=press_release",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["north korea", "dprk", "pyongyang", "lazarus", "kimsuky", "andariel", "it worker", "sanction", "cryptocurrency", "korea"]
+        },
+        "_aihot": { "initialBackfillLimit": 8 }
+      },
+      "tier": "T1",
+      "owner_entity_id": "ofac",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": ["단계:1-핵심", "공식", "DoJ/제재"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-us-cisa-adv",
+      "name": "미 CISA · 국가배후 APT 사이버 경보 (대북 선별)",
+      "kind": "rss",
+      "enabled": true,
+      "config": {
+        "feedUrl": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["north korea", "dprk", "lazarus", "kimsuky", "andariel", "apt38", "bluenoroff", "chollima", "maui", "holy ghost"]
+        },
+        "_aihot": { "initialBackfillLimit": 8 }
+      },
+      "tier": "T1",
+      "owner_entity_id": "us-dod",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": ["단계:1-핵심", "공식", "CISA/APT"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-uk-ofsi",
+      "name": "영국 재무부 (OFSI) · 금융제재 공지 (대북/대러 선별)",
+      "kind": "rss",
+      "enabled": true,
+      "config": {
+        "feedUrl": "https://www.gov.uk/government/organisations/office-of-financial-sanctions-implementation.atom",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["dprk", "north korea", "korea", "russia", "lazarus", "sanction"]
+        },
+        "_aihot": { "initialBackfillLimit": 8 }
+      },
+      "tier": "T1",
+      "owner_entity_id": "ofac",
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": ["단계:1-핵심", "공식", "OFSI/제재"],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
@@ -578,33 +513,19 @@
       "id": "rss-un-peace-security",
       "name": "유엔 뉴스 (UN News) · 한반도/대북제재 선별",
       "kind": "rss",
+      "enabled": true,
       "config": {
         "feedUrl": "https://news.un.org/feed/subscribe/en/news/topic/peace-and-security/feed/rss.xml",
         "ingestNoiseFilter": {
-          "requireMarkers": [
-            "korea",
-            "dprk",
-            "pyongyang",
-            "kim jong",
-            "indo-pacific",
-            "icbm",
-            "lazarus",
-            "kimsuky",
-            "andariel"
-          ]
+          "requireMarkers": ["korea", "north korea", "dprk", "pyongyang", "kim jong", "korean peninsula", "icbm", "sanction", "msmt", "1718", "lazarus", "kimsuky", "andariel"]
         },
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
+        "_aihot": { "initialBackfillLimit": 8 }
       },
       "tier": "T1",
       "owner_entity_id": "un",
       "participation_mode": "editorial",
       "interval_minutes": 90,
-      "tags": [
-        "공식",
-        "UN"
-      ],
+      "tags": ["단계:1-핵심", "공식", "UN"],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
@@ -612,33 +533,19 @@
       "id": "rss-iaea-topnews",
       "name": "국제원자력기구 (IAEA · 북핵 사찰 선별)",
       "kind": "rss",
+      "enabled": true,
       "config": {
         "feedUrl": "https://www.iaea.org/feeds/topnews",
         "ingestNoiseFilter": {
-          "requireMarkers": [
-            "korea",
-            "dprk",
-            "pyongyang",
-            "kim jong",
-            "indo-pacific",
-            "icbm",
-            "lazarus",
-            "kimsuky",
-            "andariel"
-          ]
+          "requireMarkers": ["korea", "north korea", "dprk", "pyongyang", "yongbyon", "punggye"]
         },
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
+        "_aihot": { "initialBackfillLimit": 8 }
       },
       "tier": "T1",
       "owner_entity_id": "un",
       "participation_mode": "editorial",
       "interval_minutes": 120,
-      "tags": [
-        "공식",
-        "핵사찰"
-      ],
+      "tags": ["단계:1-핵심", "공식", "핵사찰"],
       "site_fulltext": false,
       "syndicate_fulltext": false
     },
@@ -646,33 +553,561 @@
       "id": "rss-therecord-cti",
       "name": "The Record (국가배후 APT/라자루스·김수키 선별)",
       "kind": "rss",
+      "enabled": true,
       "config": {
         "feedUrl": "https://therecord.media/feed",
         "ingestNoiseFilter": {
-          "requireMarkers": [
-            "korea",
-            "dprk",
-            "pyongyang",
-            "kim jong",
-            "indo-pacific",
-            "icbm",
-            "lazarus",
-            "kimsuky",
-            "andariel"
-          ]
+          "requireMarkers": ["korea", "north korea", "dprk", "pyongyang", "lazarus", "kimsuky", "andariel", "bluenoroff", "apt37", "apt38", "chollima", "sleet", "scarcruft", "it worker"]
         },
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
+        "_aihot": { "initialBackfillLimit": 8 }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 20,
+      "tags": ["단계:1-핵심", "사이버위협", "APT/라자루스"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-mandiant-ti",
+      "name": "Google Threat Intel / Mandiant (북한 APT·IT노동자)",
+      "kind": "rss",
+      "enabled": true,
+      "config": {
+        "feedUrl": "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["north korea", "dprk", "unc", "apt38", "apt43", "lazarus", "kimsuky", "andariel", "it worker", "korea"]
+        },
+        "_aihot": { "initialBackfillLimit": 6 }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 90,
+      "tags": ["단계:1-핵심", "사이버위협", "Mandiant"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-trmlabs-cti",
+      "name": "TRM Labs (북한 가상자산 탈취·제재회피 추적)",
+      "kind": "rss",
+      "enabled": true,
+      "config": {
+        "feedUrl": "https://www.trmlabs.com/resources/blog/rss.xml",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["north korea", "dprk", "lazarus", "ofac", "sanction", "crypto", "korea"]
+        },
+        "_aihot": { "initialBackfillLimit": 6 }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": ["단계:1-핵심", "가상자산추적", "제재회피"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-ria-novosti",
+      "name": "리아 노보스티 (РИА Новости · 러북/한반도 선별)",
+      "kind": "rss",
+      "enabled": false,
+      "config": {
+        "feedUrl": "https://ria.ru/export/rss2/archive/index.xml",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["кндр", "северной кореи", "северная корея", "северную корею", "северокорей", "корейск", "пхеньян", "ким чен", "чо сон"]
+        },
+        "_aihot": { "initialBackfillLimit": 15 }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 45,
+      "tags": ["단계:2-확장", "러시아국영", "러국방부"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-vedomosti-politics",
+      "name": "베도모스티 (Ведомости · 러북/한반도 선별)",
+      "kind": "rss",
+      "enabled": false,
+      "config": {
+        "feedUrl": "https://www.vedomosti.ru/rss/rubric/politics",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["кндр", "северной кореи", "северная корея", "северную корею", "северокорей", "корейск", "пхеньян", "ким чен", "чо сон"]
+        },
+        "_aihot": { "initialBackfillLimit": 15 }
       },
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 60,
-      "tags": [
-        "사이버위협",
-        "APT/라자루스"
-      ],
+      "tags": ["단계:2-확장", "러시아언론", "방산외교"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-moscow-times",
+      "name": "The Moscow Times (북한·러북 선별)",
+      "kind": "rss",
+      "enabled": false,
+      "config": {
+        "feedUrl": "https://www.themoscowtimes.com/rss/news",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["north korea", "dprk", "pyongyang", "kim jong", "korean"]
+        },
+        "_aihot": { "initialBackfillLimit": 10 }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": ["단계:2-확장", "러시아독립매체", "북한군파병"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-japan-times",
+      "name": "The Japan Times (북한·한반도 선별)",
+      "kind": "rss",
+      "enabled": false,
+      "config": {
+        "feedUrl": "https://www.japantimes.co.jp/feed/",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["north korea", "dprk", "pyongyang", "kim jong", "korean peninsula", "abduct"]
+        },
+        "_aihot": { "initialBackfillLimit": 10 }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": ["단계:2-확장", "일본언론", "미일동맹"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-us-7thfleet",
+      "name": "미 해군 7함대 (7th Fleet · 한반도/동해/서해 작전 선별)",
+      "kind": "rss",
+      "enabled": false,
+      "config": {
+        "feedUrl": "https://www.c7f.navy.mil/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=818&max=20",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["korea", "north korea", "dprk", "korean peninsula", "east sea", "yellow sea", "busan", "jinhae", "trilateral"]
+        },
+        "_aihot": { "initialBackfillLimit": 8 }
+      },
+      "tier": "T1",
+      "owner_entity_id": "us-dod",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": ["단계:2-확장", "공식", "미해군"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-uk-fcdo",
+      "name": "영국 외무부 (FCDO · 대북/러북/안보 성명 선별)",
+      "kind": "rss",
+      "enabled": false,
+      "config": {
+        "feedUrl": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["north korea", "dprk", "pyongyang", "korean peninsula", "sanction"]
+        },
+        "_aihot": { "initialBackfillLimit": 8 }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 90,
+      "tags": ["단계:2-확장", "공식", "영국외무부"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-rusi-commentary",
+      "name": "RUSI (영국 왕립합동군사연구소 · 대북/러북/제재)",
+      "kind": "rss",
+      "enabled": false,
+      "config": {
+        "feedUrl": "https://www.rusi.org/rss/latest-commentary.xml",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["north korea", "dprk", "pyongyang", "korean", "sanction", "russia"]
+        },
+        "_aihot": { "initialBackfillLimit": 6 }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": ["단계:2-확장", "싱크탱크", "RUSI"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-stimson-center",
+      "name": "Stimson Center (스팀슨센터 · 한반도/동북아)",
+      "kind": "rss",
+      "enabled": false,
+      "config": {
+        "feedUrl": "https://www.stimson.org/feed/",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["north korea", "dprk", "pyongyang", "korean peninsula", "38 north"]
+        },
+        "_aihot": { "initialBackfillLimit": 6 }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": ["단계:2-확장", "싱크탱크", "Stimson"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-navalnews",
+      "name": "Naval News (북한 해군·잠수함·구축함·해상안보)",
+      "kind": "rss",
+      "enabled": false,
+      "config": {
+        "feedUrl": "https://www.navalnews.com/feed/",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["north korea", "dprk", "south korea", "korean", "sinpo", "slbm", "submarine", "destroyer"]
+        },
+        "_aihot": { "initialBackfillLimit": 6 }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 90,
+      "tags": ["단계:2-확장", "해군/무기", "NavalNews"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-twz-defense",
+      "name": "The War Zone (북한 신무기·미사일·드론 분석)",
+      "kind": "rss",
+      "enabled": false,
+      "config": {
+        "feedUrl": "https://www.twz.com/feed",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["north korea", "dprk", "pyongyang", "korean", "hwasong", "kn-23"]
+        },
+        "_aihot": { "initialBackfillLimit": 8 }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 90,
+      "tags": ["단계:2-확장", "국방전문", "무기분석"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-msft-threat-intel",
+      "name": "Microsoft Threat Intelligence (북한 Sleet/APT 분석)",
+      "kind": "rss",
+      "enabled": false,
+      "config": {
+        "feedUrl": "https://www.microsoft.com/en-us/security/blog/feed/",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["north korea", "dprk", "lazarus", "emerald sleet", "diamond sleet", "onyx sleet", "jade sleet", "moonstone sleet", "kimsuky"]
+        },
+        "_aihot": { "initialBackfillLimit": 6 }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": ["단계:2-확장", "사이버위협", "Microsoft"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-chainalysis-cti",
+      "name": "Chainalysis (북한 가상자산 탈취·라자루스 추적)",
+      "kind": "rss",
+      "enabled": false,
+      "config": {
+        "feedUrl": "https://www.chainalysis.com/blog/feed/",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["north korea", "dprk", "lazarus", "ofac", "sanction", "korea"]
+        },
+        "_aihot": { "initialBackfillLimit": 6 }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": ["단계:2-확장", "가상자산추적", "Chainalysis"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-recordedfuture-cti",
+      "name": "Recorded Future (북한 APT·사이버 첩보)",
+      "kind": "rss",
+      "enabled": false,
+      "config": {
+        "feedUrl": "https://www.recordedfuture.com/feed",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["north korea", "dprk", "lazarus", "kimsuky", "andariel", "korea"]
+        },
+        "_aihot": { "initialBackfillLimit": 6 }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": ["단계:2-확장", "사이버위협", "RecordedFuture"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-unit42-cti",
+      "name": "Palo Alto Unit 42 (북한 APT·IT노동자)",
+      "kind": "rss",
+      "enabled": false,
+      "config": {
+        "feedUrl": "https://unit42.paloaltonetworks.com/feed/",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["north korea", "dprk", "lazarus", "kimsuky", "andariel", "chollima", "it worker", "korea"]
+        },
+        "_aihot": { "initialBackfillLimit": 6 }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": ["단계:2-확장", "사이버위협", "Unit42"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-gcaptain-maritime",
+      "name": "gCaptain (다크쉽·북한 선박·제재 회피 해상)",
+      "kind": "rss",
+      "enabled": false,
+      "config": {
+        "feedUrl": "https://gcaptain.com/feed/",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["north korea", "dprk", "korean", "dark fleet", "shadow fleet", "ship-to-ship", "sanction"]
+        },
+        "_aihot": { "initialBackfillLimit": 8 }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 90,
+      "tags": ["단계:2-확장", "해양안보", "다크쉽"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-warontherocks",
+      "name": "War on the Rocks (한반도·핵억제 전략 논평)",
+      "kind": "rss",
+      "enabled": false,
+      "config": {
+        "feedUrl": "https://warontherocks.com/feed/",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["north korea", "dprk", "korean peninsula", "pyongyang", "nuclear"]
+        },
+        "_aihot": { "initialBackfillLimit": 6 }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": ["단계:3-심화", "싱크탱크", "전략논평"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bellingcat",
+      "name": "Bellingcat (오픈소스 무기·전선 OSINT 조사)",
+      "kind": "rss",
+      "enabled": false,
+      "config": {
+        "feedUrl": "https://www.bellingcat.com/feed/",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["north korea", "dprk", "pyongyang", "korea", "kn-23", "munitions"]
+        },
+        "_aihot": { "initialBackfillLimit": 6 }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": ["단계:3-심화", "OSINT", "Bellingcat"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-thediplomat",
+      "name": "The Diplomat (인도태평양·한반도 안보)",
+      "kind": "rss",
+      "enabled": false,
+      "config": {
+        "feedUrl": "https://thediplomat.com/feed/",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["north korea", "dprk", "pyongyang", "kim jong", "korean peninsula"]
+        },
+        "_aihot": { "initialBackfillLimit": 10 }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": ["단계:3-심화", "외교안보", "Diplomat"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bleepingcomputer",
+      "name": "BleepingComputer (북한 APT·랜섬웨어 속보)",
+      "kind": "rss",
+      "enabled": false,
+      "config": {
+        "feedUrl": "https://www.bleepingcomputer.com/feed/",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["north korea", "dprk", "lazarus", "kimsuky", "andariel", "it worker"]
+        },
+        "_aihot": { "initialBackfillLimit": 8 }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 45,
+      "tags": ["단계:3-심화", "사이버위협", "BleepingComputer"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-thehackernews",
+      "name": "The Hacker News (북한 APT·가상자산 해킹)",
+      "kind": "rss",
+      "enabled": false,
+      "config": {
+        "feedUrl": "https://feeds.feedburner.com/TheHackersNews",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["north korea", "dprk", "lazarus", "kimsuky", "andariel", "it worker"]
+        },
+        "_aihot": { "initialBackfillLimit": 8 }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 45,
+      "tags": ["단계:3-심화", "사이버위협", "THN"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-asahi-ja",
+      "name": "아사히신문 (朝日新聞 · 북한/미사일/안보 선별)",
+      "kind": "rss",
+      "enabled": false,
+      "config": {
+        "feedUrl": "https://www.asahi.com/rss/asahi/newsheadlines.rdf",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["北朝鮮", "朝鮮半島", "平壌", "金正恩", "ミサイル", "弾道", "拉致", "核実験", "日朝", "米朝"]
+        },
+        "_aihot": { "initialBackfillLimit": 10 }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": ["단계:3-심화", "일본언론", "아사히"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-sankei-world",
+      "name": "산케이신문 국제 (産経新聞 · 북한/미사일/안보 선별)",
+      "kind": "rss",
+      "enabled": false,
+      "config": {
+        "feedUrl": "https://www.sankei.com/arc/outboundfeeds/rss/category/world/?outputType=xml",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["北朝鮮", "朝鮮半島", "平壌", "金正恩", "ミサイル", "弾道", "拉致", "核実験", "日朝", "米朝"]
+        },
+        "_aihot": { "initialBackfillLimit": 10 }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": ["단계:3-심화", "일본언론", "산케이"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-donga-politics-sec",
+      "name": "동아일보 · 정치/국방/외교 (대북·안보 단독 선별)",
+      "kind": "rss",
+      "enabled": false,
+      "config": {
+        "feedUrl": "https://rss.donga.com/politics.xml",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["북한", "김정은", "김여정", "합참", "국방부", "통일부", "외교부", "국정원", "주한미군", "미사일", "핵", "NLL", "DMZ", "KADIZ", "대북"],
+          "dropMarkersTitleOnly": ["국회", "본회의", "여야", "대표", "공천", "탄핵", "특검"]
+        },
+        "_aihot": { "initialBackfillLimit": 10 }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 45,
+      "tags": ["단계:3-심화", "국내언론", "동아일보"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-chosun-politics-sec",
+      "name": "조선일보 · 정치/국방/외교 (대북·안보 단독 선별)",
+      "kind": "rss",
+      "enabled": false,
+      "config": {
+        "feedUrl": "https://www.chosun.com/arc/outboundfeeds/rss/category/politics/?outputType=xml",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["북한", "김정은", "김여정", "합참", "국방부", "통일부", "외교부", "국정원", "주한미군", "미사일", "핵", "NLL", "DMZ", "KADIZ", "대북"],
+          "dropMarkersTitleOnly": ["국회", "본회의", "여야", "대표", "공천", "탄핵", "특검"]
+        },
+        "_aihot": { "initialBackfillLimit": 10 }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 45,
+      "tags": ["단계:3-심화", "국내언론", "조선일보"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-yna-intl-sec",
+      "name": "연합뉴스 · 국제 (북미·북중·러북·유엔안보리 선별)",
+      "kind": "rss",
+      "enabled": false,
+      "config": {
+        "feedUrl": "https://www.yna.co.kr/rss/international.xml",
+        "ingestNoiseFilter": {
+          "requireMarkers": ["북한", "김정은", "김여정", "평양", "한반도", "대북", "북핵", "북미", "북중", "러북", "라자루스", "안보리", "북미정상"]
+        },
+        "_aihot": { "initialBackfillLimit": 10 }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 45,
+      "tags": ["단계:3-심화", "통신사", "국제외교"],
       "site_fulltext": false,
       "syndicate_fulltext": false
     }

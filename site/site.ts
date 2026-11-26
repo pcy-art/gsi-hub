@@ -27,9 +27,9 @@ export const SITE = {
    */
   subject: "국제안보",
   /** 홈 화면 전체 타이틀 (브라우저 탭, 검색엔진 결과). */
-  homeTitle: "글로벌-한반도 복합 안보 인텔리전스 허브 — 일일 정세 일보 및 실시간 위협 감시",
+  homeTitle: "북한·한반도 안보 인텔리전스 허브 — 정/첩보 일일 정세 일보 및 실시간 위협 감시",
   /** 전략 토픽 페이지 (/topics) 타이틀. */
-  topicsTitle: "전략 안보 핵심 토픽: 군사 도발, 해양 안보, 동맹 재편, 하이브리드 위협",
+  topicsTitle: "북한·한반도 핵심 전략 테마: 핵·미사일, 내부 체제, 러·북·북·중 외교, 제재회피·사이버",
   /** 피드백 입력란 안내 문구. */
   feedbackExample: "예: 특정 군사 충돌 사건 검색 시 발생한 문제, 데이터 이상 제보 등...",
   /** 피드백 페이지 헤더 안내문. */
@@ -37,13 +37,13 @@ export const SITE = {
   /** 피드백 이메일 입력 안내. */
   feedbackEmailHint: "이메일을 남겨주시면 검토 및 조치 결과를 회신해 드립니다",
   /** 사이트 대표 설명 (검색엔진, 공유 카드, RSS, llms.txt 공통 사용). */
-  description: `글로벌 정부·군 당국 및 다국어 OSINT를 24시간 실시간 수집·융합하고, ${EDITION_WHEN.daily} 무결점 정세 일보(SitRep)를 자동 발간합니다.`,
+  description: `북한 정/첩보 및 한·미·일·러·중 연계 안보 OSINT를 24시간 실시간 수집·교차검증하고, ${EDITION_WHEN.daily} 정세 일보(SitRep)를 자동 발간합니다.`,
   /** llms.txt 상세 설명 (선택). */
   llmsIntro: null as string | null,
   /** 슬로건 (공유 카드, 포스터 하단). */
-  tagline: "글로벌-한반도 실시간 복합 안보 위협 인텔리전스",
+  tagline: "북한 최우선·타국가 연계 실시간 안보 정/첩보 인텔리전스",
   /** 검색엔진 키워드. */
-  keywords: ["국제안보", "대북군사동향", "해양안보", "안보정세일보", "위협인텔리전스", "OSINT"] as string[],
+  keywords: ["북한정세", "대북군사동향", "북핵미사일", "북한내부첩보", "러북군사협력", "대북제재", "OSINT"] as string[],
   /** 사이트 수집 시작 연도. */
   since: null as string | null,
   /** 기본 로케일. */
@@ -106,9 +106,9 @@ export const ABOUT = {
   lead: `${SITE.name}는 글로벌 정부·군 당국 및 OSINT 등 {sources}개 출처를 상시 감시하여 실시간 융합 및 분석을 수행하고, ${EDITION_WHEN.daily} 일일 정세 일보를 발간합니다.`,
   sourcesFallback: "수십",
   steps: {
-    collect: "한·미·일 군 당국, 외신, 전문 싱크탱크 및 위성/AIS 센서를 최단 15분 주기로 상시 수집합니다.",
+    collect: "한·미·일·영 공식 1차 당국, 대북 전문 매체, 위성판독 싱크탱크 및 러·중·일 OSINT를 단계별로 상시 수집합니다.",
     store: "수집된 다국어 원문을 정밀 적재하고, 동일 사건을 단일 타임라인으로 병합하여 화제성 지수를 산출합니다.",
-    select: `군사·안보 관련성을 1차 검증하고, 2회 독립 정밀 채점과 팩트 구조화(사거리·좌표 등)를 거쳐 결론 우선 3줄 요약과 ${ITEM_COPY.reasonLabel}를 작성합니다.`,
+    select: `북한 최우선·타국가 연계 안보 관련성을 1차 검증하고, 2회 독립 채점과 팩트 구조화를 거쳐 관영 주장 vs 검증 사실이 구분된 정/첩보 요약과 ${ITEM_COPY.reasonLabel}를 작성합니다.`,
     publish: `${EDITION_WHEN.daily} 정세 일보(SitRep) 및 주간/월간 종합 심층 분석 리포트를 자동 발간합니다.`,
   },
   maker: null as null | {

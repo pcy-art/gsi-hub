@@ -37,8 +37,8 @@ test("category corrections revise every standard report atomically without selec
   await publishArticle(articleId, { releasedAt: new Date() });
   const entry = { itemId: articleId, title: "동결 제목", summary: "동결 요약", sourceId, firstParty: true, role: "공식" };
   const contents = [
-    { kind: "daily", key: "2097-01-02", content: { leadItemId: articleId, lead: { title: "동결 헤드라인" }, highlights: [articleId], flashes: [], sections: [{ label: "군사 도발 및 무력 충돌", items: [entry] }], metrics: { totalEvents: 1, modelsReleased: 1 } } },
-    ...(["weekly", "monthly"] as const).map(kind => ({ kind, key: kind === "weekly" ? "2097-W01" : "2097-01", content: { headline: "동결 헤드라인", leadItemId: articleId, storyOrder: [articleId], overview: "보존된 총괄 요약", themes: [{ heading: "군사 도발 및 무력 충돌", summary: "구 모델 안내", storyRefs: [entry] }], metrics: { totalStories: 1 } } })),
+    { kind: "daily", key: "2097-01-02", content: { leadItemId: articleId, lead: { title: "동결 헤드라인" }, highlights: [articleId], flashes: [], sections: [{ label: "북한 핵·미사일 도발 및 군사 대비태세", items: [entry] }], metrics: { totalEvents: 1, modelsReleased: 1 } } },
+    ...(["weekly", "monthly"] as const).map(kind => ({ kind, key: kind === "weekly" ? "2097-W01" : "2097-01", content: { headline: "동결 헤드라인", leadItemId: articleId, storyOrder: [articleId], overview: "보존된 총괄 요약", themes: [{ heading: "북한 핵·미사일 도발 및 군사 대비태세", summary: "구 모델 안내", storyRefs: [entry] }], metrics: { totalStories: 1 } } })),
   ];
   for (const r of contents) await sql`INSERT INTO reports (kind,key,window_start,window_end,content,generated_at,origin)
     VALUES (${r.kind},${r.key},now(),now(),${sql.json(r.content as never)},now(),'imported')`;
@@ -62,12 +62,12 @@ test("category corrections revise every standard report atomically without selec
     const c = saved!.content;
     assert.equal(c.leadItemId, articleId);
     if (r.kind === "daily") {
-      assert.deepEqual(c.sections, [{ label: "해양 안보 및 전략 해상교통로", items: [entry] }]);
+      assert.deepEqual(c.sections, [{ label: "서해 NLL·다크쉽 불법환적 및 해상교통로", items: [entry] }]);
       assert.equal(c.metrics.modelsReleased, 0);
       assert.deepEqual(c.highlights, [articleId]);
       assert.equal(c.lead.title, "동결 헤드라인");
     } else {
-      assert.deepEqual(c.themes, [{ heading: "해양 안보 및 전략 해상교통로", summary: null, storyRefs: [entry] }]);
+      assert.deepEqual(c.themes, [{ heading: "서해 NLL·다크쉽 불법환적 및 해상교통로", summary: null, storyRefs: [entry] }]);
       assert.deepEqual(c.storyOrder, [articleId]);
       assert.equal(c.overview, "보존된 총괄 요약");
     }
@@ -76,6 +76,6 @@ test("category corrections revise every standard report atomically without selec
   assert.equal((await sql`SELECT count(*)::int AS n FROM pgboss.job WHERE name=${QUEUES.digest}`)[0]!.n, digestCount);
   await overrideFields(articleId, { fields: {}, clear: ["category", "tags"], version: 1, reason: "정정 철회 검증" }, "test-category");
   const [restored] = await sql`SELECT content FROM reports WHERE kind='daily' AND key='2097-01-02'`;
-  assert.equal(restored!.content.sections[0].label, "군사 도발 및 무력 충돌");
+  assert.equal(restored!.content.sections[0].label, "북한 핵·미사일 도발 및 군사 대비태세");
   assert.equal(restored!.content.metrics.modelsReleased, 1);
 });
